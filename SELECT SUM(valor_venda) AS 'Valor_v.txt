@@ -1,0 +1,76 @@
+SELECT SUM(valor_venda) AS 'Valor_venda_Mariana' FROM vendas_biscoito
+    -> WHERE id_garota = '4';
+_______________________________________________________________________
+
+SELECT COUNT(*) AS 'vendas_mariana' FROM vendas_biscoito
+    -> WHERE id_garota = '4';
+_______________________________________________________________________
+
+SELECT AVG(valor_venda) AS 'media_vendas_mariana' FROM vendas_biscoito
+    -> WHERE id_garota = '4';
+_______________________________________________________________________
+
+SELECT MAX(valor_venda) AS 'maior_venda_mariana' FROM vendas_biscoito
+    -> WHERE id_garota = '4';
+_______________________________________________________________________
+
+SELECT MIN(valor_venda) AS 'menor_venda_mariana' FROM vendas_biscoito
+    -> WHERE id_garota = '4';
+_______________________________________________________________________
+
+ SELECT id_garota, SUM(valor_venda) AS 'Vendas_total_garota'
+    -> FROM vendas_biscoito
+    -> GROUP BY (id_garota);
++-----------+---------------------+
+| id_garota | Vendas_total_garota |
++-----------+---------------------+
+|         3 |              121.00 |
+|         4 |              118.71 |
++-----------+---------------------+
+_______________________________________________________________________
+
+SELECT id_garota, MAX(valor_venda) AS maior_valor_venda
+    -> FROM vendas_biscoito
+    -> GROUP BY (id_garota)
+    -> ORDER BY maior_valor_venda DESC;
++-----------+-------------------+
+| id_garota | maior_valor_venda |
++-----------+-------------------+
+|         3 |             43.12 |
+|         4 |             29.50 |
++-----------+-------------------+
+_______________________________________________________________________
+
+SELECT id_garota, MAX(valor_venda) AS maior_valor_venda
+    -> FROM vendas_biscoito
+    -> GROUP BY (id_garota)
+    -> ORDER BY Maior_valor_venda DESC
+    -> LIMIT 2;
+_______________________________________________________________________
+
+SELECT id_garota, SUM(valor_venda) AS valor_total_venda
+    -> FROM vendas_biscoito
+    -> GROUP BY (id_garota)
+    -> HAVING valor_total_venda>100
+    -> ORDER BY valor_total_venda DESC;
++-----------+-------------------+
+| id_garota | valor_total_venda |
++-----------+-------------------+
+|         3 |            121.00 |
+|         4 |            118.71 |
++-----------+-------------------+
+_______________________________________________________________________
+
+COUNT(coluna) -> Conta o número de linhas
+
+SUM(coluna) -> Soma os valores da coluna informada
+
+AVG(coluna) -> Realiza a média da coluna informada
+
+MIN(coluna) -> Retorna o menor valor da coluna informada
+
+MAX(coluna) -> Retorna o maior valor da coluna informada
+
+GROUP BY -> Agrupa
+
+LIMIT -> Limita o numero de informações
